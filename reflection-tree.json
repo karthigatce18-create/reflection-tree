@@ -1,0 +1,389 @@
+[
+    {
+        "id": "start",
+        "parentId": null,
+        "type": "start",
+        "text": "End of day. A few honest questions — no scores, no judgement. Just a chance to see your day a little clearer.",
+        "options": [],
+        "target": "q1",
+        "signal": ""
+    },
+    {
+        "id": "q1",
+        "parentId": "start",
+        "type": "question",
+        "text": "When something didn't go as planned today, what was your first reaction?",
+        "options": [
+            {
+                "label": "A",
+                "text": "I looked at what I could do differently next time",
+                "signal": "axis1:internal"
+            },
+            {
+                "label": "B",
+                "text": "I felt frustrated — things outside my control got in the way",
+                "signal": "axis1:external"
+            },
+            {
+                "label": "C",
+                "text": "I paused and tried to understand why it happened",
+                "signal": "axis1:internal"
+            },
+            {
+                "label": "D",
+                "text": "I moved on — these things just happen sometimes",
+                "signal": "axis1:external"
+            }
+        ],
+        "target": "d1",
+        "signal": "axis1"
+    },
+    {
+        "id": "d1",
+        "parentId": "q1",
+        "type": "decision",
+        "text": "Routing based on Axis 1 q1 response",
+        "options": [],
+        "target": "answer=A|C: r1_internal; answer=B|D: r1_external",
+        "signal": "axis1:route"
+    },
+    {
+        "id": "r1_internal",
+        "parentId": "d1",
+        "type": "reflection",
+        "text": "You looked for what you could actually influence. That shift — from 'what happened to me' to 'what can I do' — changes how a whole day unfolds. Even on a tough day, that orientation keeps you moving.",
+        "options": [],
+        "target": "q2",
+        "signal": "axis1:internal"
+    },
+    {
+        "id": "r1_external",
+        "parentId": "d1",
+        "type": "reflection",
+        "text": "Some days the obstacles are real and relentless. It's not always about pushing harder — sometimes it's about noticing where the friction is coming from, and deciding what to do with that information.",
+        "options": [],
+        "target": "q2",
+        "signal": "axis1:external"
+    },
+    {
+        "id": "q2",
+        "parentId": "r1_internal|r1_external",
+        "type": "question",
+        "text": "There was a moment today when you had a choice to step in or let it slide. What did you do?",
+        "options": [
+            {
+                "label": "A",
+                "text": "I stepped in — it was on me to handle it",
+                "signal": "axis1:internal"
+            },
+            {
+                "label": "B",
+                "text": "I waited to see if someone else would pick it up",
+                "signal": "axis1:external"
+            },
+            {
+                "label": "C",
+                "text": "I flagged it to the right person and followed up",
+                "signal": "axis1:internal"
+            },
+            {
+                "label": "D",
+                "text": "I let it go — not my responsibility",
+                "signal": "axis1:external"
+            }
+        ],
+        "target": "d2",
+        "signal": "axis1"
+    },
+    {
+        "id": "d2",
+        "parentId": "q2",
+        "type": "decision",
+        "text": "Routing based on Axis 1 q2 response",
+        "options": [],
+        "target": "answer=A|C: r2_internal; answer=B|D: r2_external",
+        "signal": "axis1:route"
+    },
+    {
+        "id": "r2_internal",
+        "parentId": "d2",
+        "type": "reflection",
+        "text": "You didn't wait for permission. That kind of ownership — quiet and unprompted — is often what holds teams together without anyone naming it.",
+        "options": [],
+        "target": "bridge1",
+        "signal": "axis1:internal"
+    },
+    {
+        "id": "r2_external",
+        "parentId": "d2",
+        "type": "reflection",
+        "text": "There's a difference between overstepping and stepping up. It sounds like today you stayed on the cautious side. Worth noticing what that cost — or didn't cost.",
+        "options": [],
+        "target": "bridge1",
+        "signal": "axis1:external"
+    },
+    {
+        "id": "bridge1",
+        "parentId": "r2_internal|r2_external",
+        "type": "bridge",
+        "text": "That's the first part — how you relate to what happens around you. Now let's shift slightly: what you actually put in today.",
+        "options": [],
+        "target": "q3",
+        "signal": "bridge:axis1_to_axis2"
+    },
+    {
+        "id": "q3",
+        "parentId": "bridge1",
+        "type": "question",
+        "text": "When you think about your output today — the work you actually delivered — how would you honestly describe it?",
+        "options": [
+            {
+                "label": "A",
+                "text": "I gave it everything I had today",
+                "signal": "axis2:contribution"
+            },
+            {
+                "label": "B",
+                "text": "I did what was asked, nothing more",
+                "signal": "axis2:entitlement"
+            },
+            {
+                "label": "C",
+                "text": "I pushed past what was expected in a couple of things",
+                "signal": "axis2:contribution"
+            },
+            {
+                "label": "D",
+                "text": "Honestly, I held back — today wasn't my day",
+                "signal": "axis2:entitlement"
+            }
+        ],
+        "target": "d3",
+        "signal": "axis2"
+    },
+    {
+        "id": "d3",
+        "parentId": "q3",
+        "type": "decision",
+        "text": "Routing based on Axis 2 q3 response",
+        "options": [],
+        "target": "answer=A|C: r3_contribution; answer=B|D: r3_entitlement",
+        "signal": "axis2:route"
+    },
+    {
+        "id": "r3_contribution",
+        "parentId": "d3",
+        "type": "reflection",
+        "text": "You brought more than the minimum. That doesn't always show up in metrics, but it shapes what's possible. It didn't feel like much in the moment — it rarely does.",
+        "options": [],
+        "target": "q4",
+        "signal": "axis2:contribution"
+    },
+    {
+        "id": "r3_entitlement",
+        "parentId": "d3",
+        "type": "reflection",
+        "text": "Some days the tank is just empty. The question isn't about guilt — it's about what's behind the pull toward 'enough is enough'. Sometimes that's a signal worth listening to.",
+        "options": [],
+        "target": "q4",
+        "signal": "axis2:entitlement"
+    },
+    {
+        "id": "q4",
+        "parentId": "r3_contribution|r3_entitlement",
+        "type": "question",
+        "text": "Was there a task today that nobody assigned to you — that you just did anyway because it needed doing?",
+        "options": [
+            {
+                "label": "A",
+                "text": "Yes, and it took real time out of my day",
+                "signal": "axis2:contribution"
+            },
+            {
+                "label": "B",
+                "text": "I noticed it but assumed it was someone else's job",
+                "signal": "axis2:entitlement"
+            },
+            {
+                "label": "C",
+                "text": "Sort of — I helped briefly but didn't own it",
+                "signal": "axis2:contribution"
+            },
+            {
+                "label": "D",
+                "text": "No — I focused only on what I was responsible for",
+                "signal": "axis2:entitlement"
+            }
+        ],
+        "target": "d4",
+        "signal": "axis2"
+    },
+    {
+        "id": "d4",
+        "parentId": "q4",
+        "type": "decision",
+        "text": "Routing based on Axis 2 q4 response",
+        "options": [],
+        "target": "answer=A|C: r4_contribution; answer=B|D: r4_entitlement",
+        "signal": "axis2:route"
+    },
+    {
+        "id": "r4_contribution",
+        "parentId": "d4",
+        "type": "reflection",
+        "text": "You picked something up that wasn't yours to carry. That small choice matters more than it seems — especially to the person who would've been stuck without it.",
+        "options": [],
+        "target": "bridge2",
+        "signal": "axis2:contribution"
+    },
+    {
+        "id": "r4_entitlement",
+        "parentId": "d4",
+        "type": "reflection",
+        "text": "Boundaries are healthy. But there's a difference between protecting your energy and sitting on the sidelines. Today's answer might tell you something about which one it was.",
+        "options": [],
+        "target": "bridge2",
+        "signal": "axis2:entitlement"
+    },
+    {
+        "id": "bridge2",
+        "parentId": "r4_contribution|r4_entitlement",
+        "type": "bridge",
+        "text": "Now the last stretch — not about you and your work, but about you and the people around you today.",
+        "options": [],
+        "target": "q5",
+        "signal": "bridge:axis2_to_axis3"
+    },
+    {
+        "id": "q5",
+        "parentId": "bridge2",
+        "type": "question",
+        "text": "Think about a conversation you had today. What were you most focused on in that moment?",
+        "options": [
+            {
+                "label": "A",
+                "text": "Getting my point across clearly",
+                "signal": "axis3:self"
+            },
+            {
+                "label": "B",
+                "text": "Understanding where they were coming from",
+                "signal": "axis3:others"
+            },
+            {
+                "label": "C",
+                "text": "Making sure we both left aligned",
+                "signal": "axis3:others"
+            },
+            {
+                "label": "D",
+                "text": "Getting through it so I could move on",
+                "signal": "axis3:self"
+            }
+        ],
+        "target": "d5",
+        "signal": "axis3"
+    },
+    {
+        "id": "d5",
+        "parentId": "q5",
+        "type": "decision",
+        "text": "Routing based on Axis 3 q5 response",
+        "options": [],
+        "target": "answer=B|C: r5_others; answer=A|D: r5_self",
+        "signal": "axis3:route"
+    },
+    {
+        "id": "r5_others",
+        "parentId": "d5",
+        "type": "reflection",
+        "text": "You were listening for something more than words. That kind of attention is rare — and it tends to make people feel like they actually exist in a room, not just like bodies at a meeting.",
+        "options": [],
+        "target": "q6",
+        "signal": "axis3:others"
+    },
+    {
+        "id": "r5_self",
+        "parentId": "d5",
+        "type": "reflection",
+        "text": "We all have days where we're in our own heads. Sometimes that's fine. But worth asking: what might you have missed while you were focused on your side of the conversation?",
+        "options": [],
+        "target": "q6",
+        "signal": "axis3:self"
+    },
+    {
+        "id": "q6",
+        "parentId": "r5_others|r5_self",
+        "type": "question",
+        "text": "Did anyone on your team seem off today — quieter than usual, overwhelmed, or stuck?",
+        "options": [
+            {
+                "label": "A",
+                "text": "Yes, and I checked in with them",
+                "signal": "axis3:others"
+            },
+            {
+                "label": "B",
+                "text": "I noticed but didn't want to intrude",
+                "signal": "axis3:self"
+            },
+            {
+                "label": "C",
+                "text": "I didn't really pay attention to that",
+                "signal": "axis3:self"
+            },
+            {
+                "label": "D",
+                "text": "Yes, and we talked through it together",
+                "signal": "axis3:others"
+            }
+        ],
+        "target": "d6",
+        "signal": "axis3"
+    },
+    {
+        "id": "d6",
+        "parentId": "q6",
+        "type": "decision",
+        "text": "Routing based on Axis 3 q6 response",
+        "options": [],
+        "target": "answer=A|D: r6_others; answer=B|C: r6_self",
+        "signal": "axis3:route"
+    },
+    {
+        "id": "r6_others",
+        "parentId": "d6",
+        "type": "reflection",
+        "text": "You saw someone, and you acted on it. That's not a soft skill — it's one of the hardest things to do consistently when you're also carrying your own load.",
+        "options": [],
+        "target": "summary",
+        "signal": "axis3:others"
+    },
+    {
+        "id": "r6_self",
+        "parentId": "d6",
+        "type": "reflection",
+        "text": "Being consumed by your own work doesn't make you a bad colleague. But the people around you are part of how your days go. Even a small moment of noticing can shift the whole texture of a team.",
+        "options": [],
+        "target": "summary",
+        "signal": "axis3:self"
+    },
+    {
+    "id": "summary",
+    "parentId": "r6_others|r6_self",
+    "type": "summary",
+    "text": "Here's what today looked like across three dimensions: {axis1.dominant} | {axis2.dominant} | {axis3.dominant}",
+    "options": [],
+    "target": "end",
+    "signal": "summary"
+    },
+    {
+        "id": "end",
+        "parentId": "summary",
+        "type": "end",
+        "text": "That's it. Same time tomorrow.",
+        "options": [],
+        "target": "",
+        "signal": ""
+    }
+]
